@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ISHAN — Offensive Security</title>
+<meta name="description" content="Ishan — Cyber Security undergraduate. Penetration testing, CTF writeups, red team in training. CPTS candidate.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+/* ======= PAGE-SPECIFIC STYLES ======= */
+
+/* HERO */
+.hero{
+  min-height:100vh;display:flex;align-items:center;
+  padding-top:130px;padding-bottom:60px;
+  max-width:var(--maxw);margin:0 auto;padding-left:28px;padding-right:28px;
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center;width:100%}
+.hero-status{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--mono);font-size:.7rem;letter-spacing:.18em;color:var(--dim);
+  border:1px solid var(--line);padding:7px 14px;margin-bottom:24px;
+}
+.pulse{
+  width:7px;height:7px;border-radius:50%;background:var(--green);
+  box-shadow:0 0 10px var(--green);animation:pulse 2s infinite;flex-shrink:0;
+}
+@keyframes pulse{50%{opacity:.3}}
+.hero h1{
+  font-family:var(--display);font-weight:800;text-transform:uppercase;
+  font-size:clamp(4rem,10vw,8rem);line-height:.88;letter-spacing:.01em;
+}
+.hero h1 .stroke{color:transparent;-webkit-text-stroke:1.5px var(--faint);display:block}
+.hero h1 .solid{display:block;color:var(--text)}
+.hero h1 .solid b{color:var(--amber)}
+.hero-sub{margin-top:22px;max-width:48ch;color:var(--dim);font-size:1rem}
+.hero-sub strong{color:var(--text);font-weight:600}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+
+/* TERMINAL */
+.term{background:var(--panel);border:1px solid var(--line);box-shadow:0 24px 64px rgba(0,0,0,.5)}
+.term-bar{
+  display:flex;align-items:center;gap:8px;padding:10px 16px;
+  border-bottom:1px solid var(--line);color:var(--faint);font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;
+}
+.term-bar .d{width:10px;height:10px;border-radius:50%;background:var(--line-hot)}
+.term-bar .d.r{background:var(--red);opacity:.75}
+.term-bar .d.a{background:var(--amber);opacity:.75}
+.term-bar .d.g{background:var(--green);opacity:.75}
+.term-bar span{margin-left:auto}
+.term-body{
+  padding:18px 20px;min-height:330px;
+  font-family:var(--mono);font-size:.78rem;line-height:1.8;
+  white-space:pre-wrap;word-break:break-word;
+}
+.tp{color:var(--amber)}
+.tc{color:var(--text)}
+.to{color:var(--dim)}
+.tg{color:var(--green)}
+.tr{color:var(--red)}
+.caret{display:inline-block;width:8px;height:14px;background:var(--amber);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:290px 1fr;gap:48px;align-items:start}
+.photo{
+  position:relative;border:1px solid var(--line);background:var(--panel);
+  aspect-ratio:4/5;overflow:hidden;
+}
+.photo img{width:100%;height:100%;object-fit:cover;filter:grayscale(40%) contrast(1.05);transition:filter .4s}
+.photo:hover img{filter:grayscale(0%)}
+.photo-tag{
+  position:absolute;bottom:0;left:0;right:0;padding:8px 14px;
+  background:rgba(10,13,18,.9);border-top:1px solid var(--line);
+  font-family:var(--mono);font-size:.66rem;letter-spacing:.16em;color:var(--amber);
+}
+.photo::before,.photo::after{
+  content:"";position:absolute;width:20px;height:20px;border:2px solid var(--amber);z-index:2;
+}
+.photo::before{top:-1px;left:-1px;border-right:0;border-bottom:0}
+.photo::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
+.about-copy p{color:var(--dim);margin-bottom:16px;max-width:62ch}
+.about-copy strong{color:var(--text)}
+.fact-row{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+  background:var(--line);border:1px solid var(--line);margin-top:32px;
+}
+.fact{background:var(--bg-soft);padding:18px 16px}
+.fact .num{font-family:var(--display);font-weight:800;font-size:2rem;color:var(--amber);line-height:1}
+.fact .lbl{font-family:var(--mono);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-top:6px;display:block}
+
+/* WRITINGS */
+.write-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.article{
+  display:block;border:1px solid var(--line);background:var(--panel);
+  padding:24px;transition:border-color .25s,transform .25s;position:relative;
+  overflow:hidden;
+}
+.article:hover{border-color:var(--amber);transform:translateY(-4px)}
+.article::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--amber),transparent);
+  transform:scaleX(0);transform-origin:left;transition:transform .3s;
+}
+.article:hover::before{transform:scaleX(1)}
+.article .a-meta{
+  display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;
+}
+.article .a-type{font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.article h4{
+  font-family:var(--display);font-weight:700;text-transform:uppercase;
+  font-size:1.2rem;letter-spacing:.02em;margin-bottom:10px;line-height:1.1;
+}
+.article p{color:var(--dim);font-size:.88rem;margin-bottom:16px}
+.article .a-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.article .a-go{font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;color:var(--amber)}
+
+/* PROJECTS */
+.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.proj{
+  display:block;border:1px solid var(--line);background:var(--panel);
+  padding:24px;transition:border-color .25s,transform .25s;
+}
+.proj:hover{border-color:var(--amber);transform:translateY(-4px)}
+.proj .p-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.proj .p-id{font-family:var(--mono);font-size:.66rem;letter-spacing:.16em;color:var(--faint)}
+.proj .p-status{font-family:var(--mono);font-size:.62rem;letter-spacing:.12em}
+.proj h4{
+  font-family:var(--display);font-weight:700;text-transform:uppercase;
+  font-size:1.3rem;letter-spacing:.02em;margin-bottom:10px;
+}
+.proj p{color:var(--dim);font-size:.88rem;margin-bottom:16px}
+.proj .p-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.proj .p-go{font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;color:var(--amber)}
+
+/* BADGES */
+.badge-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.badge{
+  border:1px solid var(--line);background:var(--panel);padding:26px 20px;
+  text-decoration:none;transition:border-color .25s,background .25s;
+  display:flex;flex-direction:column;
+}
+.badge:hover{border-color:var(--amber);background:var(--amber-lo)}
+.badge .b-icon{
+  font-family:var(--mono);font-size:.66rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--faint);margin-bottom:14px;
+}
+.badge h4{
+  font-family:var(--display);font-weight:700;text-transform:uppercase;
+  font-size:1.3rem;letter-spacing:.02em;margin-bottom:8px;
+}
+.badge p{color:var(--dim);font-size:.84rem;flex:1;margin-bottom:14px}
+.badge .b-status{font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;margin-bottom:12px}
+.badge .b-go{font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;color:var(--amber);margin-top:auto}
+
+/* ARSENAL — nmap scan */
+.ports{border:1px solid var(--line);background:var(--panel);font-family:var(--mono);font-size:.8rem;overflow:hidden}
+.p-head-row,.port-row{
+  display:grid;grid-template-columns:110px 80px 200px 1fr;gap:18px;
+  padding:15px 22px;border-bottom:1px solid var(--line);align-items:baseline;
+}
+.port-row:last-child{border-bottom:0}
+.port-row:hover{background:var(--amber-lo)}
+.p-head-row{color:var(--faint);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase}
+.port-row .pc{color:var(--text);font-weight:700}
+.port-row .ps{color:var(--green)}
+.port-row .ps.filtered{color:var(--amber)}
+.port-row .pn{color:var(--amber)}
+.port-row .pv{color:var(--dim);font-family:var(--body);font-size:.87rem}
+
+/* ROADMAP CTA */
+.road-cta{
+  border:1px solid var(--line);background:var(--panel);padding:36px;
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+  flex-wrap:wrap;transition:border-color .25s;
+}
+.road-cta:hover{border-color:var(--amber)}
+.road-cta h3{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:1.8rem}
+.road-cta p{color:var(--dim);margin-top:6px;max-width:50ch}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.ch{
+  background:var(--bg-soft);padding:26px 22px;
+  transition:background .22s;display:flex;flex-direction:column;
+}
+.ch:hover{background:var(--amber-lo)}
+.ch .plat{font-family:var(--mono);font-size:.64rem;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);display:block;margin-bottom:10px}
+.ch .handle{color:var(--text);font-weight:600;font-size:.92rem;display:block;word-break:break-all}
+.ch .arr{font-family:var(--mono);font-size:.7rem;color:var(--amber);display:block;margin-top:14px}
+
+/* ======= RESPONSIVE ======= */
+@media(max-width:980px){
+  .hero-grid{grid-template-columns:1fr}
+  .about-grid{grid-template-columns:1fr}
+  .photo{max-width:280px}
+  .write-grid,.proj-grid{grid-template-columns:1fr 1fr}
+  .badge-grid{grid-template-columns:1fr 1fr}
+  .contact-grid{grid-template-columns:1fr 1fr}
+  .fact-row{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .hero h1{font-size:clamp(3.2rem,16vw,5rem)}
+  .write-grid,.proj-grid,.badge-grid{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+  .p-head-row,.port-row{grid-template-columns:90px 70px 1fr;gap:10px}
+  .port-row .pv{grid-column:1/-1}
+  .road-cta{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<!-- BACKGROUND -->
+<video class="bg-video" autoplay muted loop playsinline>
+  <source src="bgvideo/bg.mp4" type="video/mp4">
+</video>
+<canvas id="matrixCanvas"></canvas>
+<div class="bg-grid"></div>
+<div class="bg-glow"></div>
+<div class="bg-glow-b"></div>
+<div class="scanlines"></div>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#home" class="logo">ISHAN<b>.</b>SEC</a>
+  <button class="nav-toggle" id="navToggle" aria-label="Open menu">≡</button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home" class="active">Home</a></li>
+    <li><a href="#whoami">Whoami</a></li>
+    <li><a href="#writings">Writings</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#badges">Badges</a></li>
+    <li><a href="#arsenal">Arsenal</a></li>
+    <li><a href="roadmap.html">Roadmap</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+  <div class="hero-grid">
+    <div>
+      <div class="hero-status"><span class="pulse"></span> SYSTEM ONLINE · COLOMBO, LK</div>
+      <h1>
+        <span class="stroke">Offensive</span>
+        <span class="solid">Security<b>.</b></span>
+      </h1>
+      <p class="hero-sub">
+        I'm <strong>Ishan</strong> - a Cyber Security undergraduate who breaks into systems
+        <strong>with permission</strong>. Grinding the <strong>HTB CPTS</strong> path,
+        publishing CTF writeups, and building toward professional penetration testing.
+      </p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary">View Operations →</a>
+        <a href="roadmap.html" class="btn">Learning Roadmap</a>
+        <a href="#contact" class="btn">Contact</a>
+      </div>
+    </div>
+
+    <!-- Live recon terminal -->
+    <div class="term">
+      <div class="term-bar">
+        <span class="d r"></span><span class="d a"></span><span class="d g"></span>
+        <span>ishan@kali: ~/recon</span>
+      </div>
+      <div class="term-body" id="termBody"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHOAMI ============ -->
+<section id="whoami">
+  <div class="kicker">01 · identity_dump --verbose</div>
+  <h2 class="h2" data-value="Who Am I">Who Am <em>I</em></h2>
+
+  <div class="about-grid reveal">
+    <div class="photo">
+      <img src="my_pp.png" alt="Ishan" onerror="this.closest('.photo').style.background='var(--panel)'">
+      <div class="photo-tag">// OPERATOR_01 - ISHAN</div>
+    </div>
+    <div class="about-copy">
+      <p>
+        Cyber security-focused CS undergraduate at <strong>Curtin University</strong>, based in Sri Lanka.
+        I build my skills the hands-on way  rooting machines on Hack The Box and TryHackMe,
+        writing up every attack chain, and turning what I learn into articles and open-source tooling.
+      </p>
+      <p>
+        My current mission is the <strong>HTB CPTS (Certified Penetration Testing Specialist)</strong>
+         a fully hands-on exam modelled on a real black-box pentest engagement.
+        After that: web exploitation, bug bounty, and eventually professional <strong>red team operations</strong>.
+      </p>
+      <p>
+        I document everything. If I popped a shell on it, there's a writeup for it.
+        Published on <strong>Medium</strong> and GitHub.
+      </p>
+      <div class="fact-row">
+        <div class="fact"><span class="num">250+</span><span class="lbl">THM Rooms</span></div>
+        <div class="fact"><span class="num">10+</span><span class="lbl">HTB Machines</span></div>
+        <div class="fact"><span class="num">10+</span><span class="lbl">Writeups</span></div>
+        <div class="fact"><span class="num">∞</span><span class="lbl">Curiosity</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WRITINGS ============ -->
+<section id="writings">
+  <div class="kicker">02 · cat articles.log</div>
+  <h2 class="h2" data-value="Field Notes">Field <em>Notes</em></h2>
+
+  <div class="write-grid">
+    <!-- Original Articles -->
+    <a class="article reveal" href="https://medium.com/@charukaishan75" target="_blank" rel="noopener">
+      <div class="a-meta">
+        <span class="a-type">Original Article</span>
+        <span class="chip amber">Medium</span>
+      </div>
+      <h4>Cyberattacks That Changed History</h4>
+      <p>A deep dive into historically significant breaches  the real story behind the attack, the adversaries, and what the world learned.</p>
+      <div class="a-chips">
+        <span class="chip">Threat Intel</span>
+        <span class="chip">History</span>
+      </div>
+      <span class="a-go">READ ON MEDIUM →</span>
+    </a>
+
+    <a class="article reveal" href="https://medium.com/@charukaishan75" target="_blank" rel="noopener">
+      <div class="a-meta">
+        <span class="a-type">Malware Analysis</span>
+        <span class="chip amber">Medium</span>
+      </div>
+      <h4>IronWorm: The npm Supply Chain Attack</h4>
+      <p>Dissecting IronWorm - the malicious npm package that targeted developers through supply chain poisoning. How it spread, what it stole.</p>
+      <div class="a-chips">
+        <span class="chip">Malware</span>
+        <span class="chip">npm</span>
+        <span class="chip">Supply Chain</span>
+      </div>
+      <span class="a-go">READ ON MEDIUM →</span>
+    </a>
+
+    <a class="article reveal" href="https://medium.com/@charukaishan75" target="_blank" rel="noopener">
+      <div class="a-meta">
+        <span class="a-type">CTF Writeup · HTB</span>
+        <span class="chip green">Solved</span>
+      </div>
+      <h4>HackTheBox - Cap</h4>
+      <p>Linux capabilities abuse to escalate from a low-privilege web user to root. Full recon-to-privesc attack chain with command breakdowns.</p>
+      <div class="a-chips">
+        <span class="chip">Linux Privesc</span>
+        <span class="chip">Capabilities</span>
+      </div>
+      <span class="a-go">READ WRITEUP →</span>
+    </a>
+
+    <a class="article reveal" href="https://medium.com/@charukaishan75" target="_blank" rel="noopener">
+      <div class="a-meta">
+        <span class="a-type">CTF Writeup · THM</span>
+        <span class="chip green">Solved</span>
+      </div>
+      <h4>TryHackMe - Mr. Robot</h4>
+      <p>Walking through the Mr. Robot box - WordPress exploitation, hidden credentials in robots.txt, and Linux privilege escalation via SUID.</p>
+      <div class="a-chips">
+        <span class="chip">WordPress</span>
+        <span class="chip">SUID</span>
+      </div>
+      <span class="a-go">READ WRITEUP →</span>
+    </a>
+
+    <a class="article reveal" href="https://medium.com/@charukaishan75" target="_blank" rel="noopener">
+      <div class="a-meta">
+        <span class="a-type">CTF Writeup · HTB</span>
+        <span class="chip green">Solved</span>
+      </div>
+      <h4>HackTheBox - Facts</h4>
+      <p>CMS exploitation, S3 bucket enumeration, SSH private key cracking, and sudo misconfiguration — a multi-stage privilege escalation chain.</p>
+      <div class="a-chips">
+        <span class="chip">CMS</span>
+        <span class="chip">S3 Enum</span>
+        <span class="chip">SSH</span>
+      </div>
+      <span class="a-go">READ WRITEUP →</span>
+    </a>
+
+    <a class="article reveal" href="https://medium.com/@charukaishan75" target="_blank" rel="noopener">
+      <div class="a-meta">
+        <span class="a-type">CTF Writeup · THM</span>
+        <span class="chip green">Solved</span>
+      </div>
+      <h4>TryHackMe - Chill Hack</h4>
+      <p>Command injection via a web form, steganography, Docker container escape, and lateral movement. Multiple privilege escalation vectors in one box.</p>
+      <div class="a-chips">
+        <span class="chip">Cmd Injection</span>
+        <span class="chip">Stego</span>
+        <span class="chip">Docker</span>
+      </div>
+      <span class="a-go">READ WRITEUP →</span>
+    </a>
+  </div>
+  <div style="text-align:center;margin-top:32px">
+    <a href="https://medium.com/@charukaishan75" target="_blank" rel="noopener" class="btn">View All Articles on Medium →</a>
+  </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section id="projects">
+  <div class="kicker">03 · ls -la ~/projects</div>
+  <h2 class="h2" data-value="Operations">Field <em>Operations</em></h2>
+
+  <div class="proj-grid">
+    <a class="proj reveal" href="https://ctf-journal.charukaishan75.workers.dev/" target="_blank" rel="noopener">
+      <div class="p-head">
+        <span class="p-id">// PROJ_001</span>
+        <span class="p-status" style="color:var(--green)">● ACTIVE</span>
+      </div>
+      <h4>CTF Writeups Repo</h4>
+      <p>Full attack-chain documentation for every machine rooted. Recon → foothold → lateral movement → privilege escalation. Structured Markdown for every box.</p>
+      <div class="p-chips">
+        <span class="chip green">HTB</span>
+        <span class="chip green">THM</span>
+        <span class="chip">GitHub</span>
+        <span class="chip">Markdown</span>
+      </div>
+      <span class="p-go">OPEN REPO →</span>
+    </a>
+	
+
+    <a class="proj reveal" href="https://github.com/charuka-ishan" target="_blank" rel="noopener">
+      <div class="p-head">
+        <span class="p-id">// PROJ_002</span>
+        <span class="p-status" style="color:var(--green)">● ACTIVE</span>
+      </div>
+      <h4>Python Port Scanner</h4>
+      <p>Lightweight multi-threaded port scanner with banner grabbing, customizable port ranges, and service fingerprinting. Built from scratch without Nmap.</p>
+      <div class="p-chips">
+        <span class="chip blue">Python</span>
+        <span class="chip">Networking</span>
+        <span class="chip">Sockets</span>
+        <span class="chip">Threading</span>
+      </div>
+      <span class="p-go">VIEW CODE →</span>
+    </a>
+
+    <a class="proj reveal" href="https://github.com/charuka-ishan" target="_blank" rel="noopener">
+      <div class="p-head">
+        <span class="p-id">// PROJ_003</span>
+        <span class="p-status" style="color:var(--amber)">● BUILDING</span>
+      </div>
+      <h4>Offensive Tooling Suite</h4>
+      <p>Growing collection of custom scripts - enumeration helpers, service brute-forcers, and automation tools. Rust ports planned as red-team knowledge matures.</p>
+      <div class="p-chips">
+        <span class="chip blue">Python</span>
+        <span class="chip purple">Rust</span>
+        <span class="chip">Automation</span>
+        <span class="chip">Red Team</span>
+      </div>
+      <span class="p-go">VIEW PROJECTS →</span>
+    </a>
+	<a class="proj reveal" href="https://github.com/charuka-ishan" target="_blank" rel="noopener">
+      <div class="p-head">
+        <span class="p-id">// PROJ_004</span>
+        <span class="p-status" style="color:var(--green)">● ACTIVE</span>
+      </div>
+      <h4>CTFs YOU CAN PLAY !!! </h4>
+      <p>Full Structred CTFs for beginner level , medium level with fully walkthrough .</p>
+      <div class="p-chips">
+        <span class="chip green">HTB</span>
+        <span class="chip green">THM</span>
+        <span class="chip">GitHub</span>
+        <span class="chip">Markdown</span>
+      </div>
+      <span class="p-go">OPEN REPO →</span>
+    </a>
+  </div>
+</section>
+
+<!-- ============ BADGES & CERTS ============ -->
+<section id="badges">
+  <div class="kicker">04 · credentials --list --verified</div>
+  <h2 class="h2" data-value="Badges & Certs">Badges <em>&amp; Certs</em></h2>
+
+  <div class="badge-grid reveal">
+    <a class="badge" href="https://tryhackme.com/p/TITUS" target="_blank" rel="noopener">
+      <span class="b-icon">// TryHackMe</span>
+      <h4>THM Profile</h4>
+      <p>25+ rooms completed across pre-security, Jr. Pentester, and challenge paths. Ranked and active.</p>
+      <span class="b-status" style="color:var(--green)">● ACTIVE PROFILE</span>
+      <span class="b-go">VIEW PROFILE →</span>
+    </a>
+
+    <a class="badge" href="https://app.hackthebox.com/public/users/2000548" target="_blank" rel="noopener">
+      <span class="b-icon">// Hack The Box</span>
+      <h4>HTB Profile</h4>
+      <p>10+ machines rooted. Working through the Pro Labs and CPTS path. Full writeups published for each box.</p>
+      <span class="b-status" style="color:var(--green)">● ACTIVE PROFILE</span>
+      <span class="b-go">VIEW PROFILE →</span>
+    </a>
+
+    <div class="badge" style="border-color:var(--amber)">
+      <span class="b-icon">// Certification</span>
+      <h4>HTB CPTS</h4>
+      <p>Certified Penetration Testing Specialist - 28-module path ending in a 10-day black-box exam with a professional report deliverable.</p>
+      <span class="b-status" style="color:var(--amber)">⟳ IN PROGRESS</span>
+      <span class="b-go" style="color:var(--dim)">HTB ACADEMY PATH</span>
+    </div>
+
+    <div class="badge">
+      <span class="b-icon">// Certification</span>
+      <h4>OSCP</h4>
+      <p>OffSec Certified Professional — the industry gold standard for hands-on penetration testing. Planned after CPTS + CWES.</p>
+      <span class="b-status" style="color:var(--faint)">◌ PLANNED</span>
+      <span class="b-go" style="color:var(--faint)">OFFENSIVE SECURITY</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ARSENAL ============ -->
+<section id="arsenal">
+  <div class="kicker">05 · nmap -sV ishan.local</div>
+  <h2 class="h2" data-value="Attack Surface">Attack <em>Surface</em></h2>
+
+  <div class="ports reveal" role="table" aria-label="Skills shown as an nmap service scan">
+    <div class="p-head-row" role="row">
+      <span>PORT</span><span>STATE</span><span>SERVICE</span><span>VERSION / DETAIL</span>
+    </div>
+    <div class="port-row" role="row">
+      <span class="pc">22/tcp</span><span class="ps">open</span><span class="pn">linux-ops</span>
+      <span class="pv">Kali · Parrot OS · Bash · user management · process control · hardening</span>
+    </div>
+    <div class="port-row" role="row">
+      <span class="pc">80/tcp</span><span class="ps">open</span><span class="pn">web-pentest</span>
+      <span class="pv">Burp Suite · OWASP Top 10 · directory busting · CMS exploitation · SQLi</span>
+    </div>
+    <div class="port-row" role="row">
+      <span class="pc">443/tcp</span><span class="ps">open</span><span class="pn">network-recon</span>
+      <span class="pv">Nmap · Wireshark · tcpdump · service fingerprinting · port scanning</span>
+    </div>
+    <div class="port-row" role="row">
+      <span class="pc">1337/tcp</span><span class="ps">open</span><span class="pn">ctf-engine</span>
+      <span class="pv">HTB · TryHackMe · full boot2root chains · structured writeups published</span>
+    </div>
+    <div class="port-row" role="row">
+      <span class="pc">4444/tcp</span><span class="ps">open</span><span class="pn">dev-stack</span>
+      <span class="pv">Python · Java · C · data structures &amp; algorithms · Rust (learning)</span>
+    </div>
+    <div class="port-row" role="row">
+      <span class="pc">8080/tcp</span><span class="ps filtered">filtered</span><span class="pn">in-training</span>
+      <span class="pv">Active Directory · Rust offensive tooling · AI/ML security · cloud pentest</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LEARNING ROADMAP CTA ============ -->
+<section id="roadmap-cta" style="padding-top:50px;padding-bottom:50px">
+  <a href="roadmap.html" class="road-cta reveal">
+    <div>
+      <h3>Learning <span style="color:var(--amber)">Roadmap</span></h3>
+      <p>Beginner pathways for Basics · Red Team · Blue Team · Cloud Security · AI Security — curated for anyone starting from zero.</p>
+    </div>
+    <span class="btn btn-primary">Explore Roadmaps →</span>
+  </a>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" style="padding-top:30px">
+  <div class="kicker">06 · establish_connection --secure</div>
+  <h2 class="h2" data-value="Open a Channel">Open a <em>Channel</em></h2>
+
+  <div class="contact-grid reveal">
+    <a class="ch" href="https://github.com/charuka-ishan" target="_blank" rel="noopener">
+      <span class="plat">// GitHub</span>
+      <span class="handle">@charuka-ishan</span>
+      <span class="arr">github.com →</span>
+    </a>
+    <a class="ch" href="https://medium.com/@charukaishan75" target="_blank" rel="noopener">
+      <span class="plat">// Medium</span>
+      <span class="handle">@charukaishan75</span>
+      <span class="arr">medium.com →</span>
+    </a>
+    <!-- EDIT: add your LinkedIn -->
+    <a class="ch" href="https://linkedin.com/in/YOUR_LINKEDIN" target="_blank" rel="noopener">
+      <span class="plat">// LinkedIn</span>
+      <span class="handle">Ishan</span>
+      <span class="arr">linkedin.com →</span>
+    </a>
+    <!-- EDIT: add your email -->
+    <a class="ch" href="mailto:youremail@example.com">
+      <span class="plat">// Email</span>
+      <span class="handle">youremail@example.com</span>
+      <span class="arr">send mail →</span>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="wrap">
+  <p><span class="t">$</span> echo "designed &amp; built by ishan · © <span id="year"></span>"</p>
+  <p>EXIT CODE <span class="t">0</span></p>
+</footer>
+
+<!-- ============ SCRIPTS ============ -->
+<script>
+// ------ Nav ------
+const toggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
+toggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// ------ Active nav on scroll ------
+const secs = document.querySelectorAll('section[id]');
+const as = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let cur = 'home';
+  secs.forEach(s => { if (window.scrollY >= s.offsetTop - 230) cur = s.id; });
+  as.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
+}, {passive: true});
+
+// ------ Scroll reveal ------
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, {threshold: .1});
+document.querySelectorAll('.reveal, .reveal-l').forEach(el => io.observe(el));
+
+// ------ Decrypt hover on h2 ------
+const CHARS = '!@#$%^&*ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/<>';
+function decryptEl(el) {
+  const original = el.dataset.value;
+  if (!original) return;
+  let iter = 0;
+  clearInterval(el._iv);
+  el._iv = setInterval(() => {
+    const spans = el.querySelectorAll('span, em');
+    const raw = el.dataset.value;
+    let built = '';
+    let charIdx = 0;
+    for (let i = 0; i < raw.length; i++) {
+      if (raw[i] === ' ') { charIdx++; continue; }
+      charIdx++;
+    }
+    // Reconstruct the inner HTML scrambled
+    el.childNodes.forEach(node => {
+      if (node.nodeType === 3) { // text node
+        built += node.textContent.split('').map((ch, i) => {
+          if (ch === ' ') return ch;
+          return iter > i * 2 ? ch : CHARS[Math.floor(Math.random() * CHARS.length)];
+        }).join('');
+      }
+    });
+    iter += 0.8;
+    if (iter > 30) clearInterval(el._iv);
+  }, 30);
+}
+document.querySelectorAll('.h2[data-value]').forEach(h => {
+  h.addEventListener('mouseenter', () => decryptEl(h));
+});
+
+// ------ Terminal typewriter ------
+const SCRIPT = [
+  ['cmd', 'whoami'],
+  ['o',   'ishan — offensive security · colombo, lk'],
+  ['gap', ''],
+  ['cmd', 'nmap --top-ports 5 ishan.local'],
+  ['o',   'Starting scan...'],
+  ['g',   '22/tcp    open   linux-ops'],
+  ['g',   '80/tcp    open   web-pentest'],
+  ['g',   '1337/tcp  open   ctf-engine'],
+  ['o',   'Done. 3/5 ports open.'],
+  ['gap', ''],
+  ['cmd', 'cat status.txt'],
+  ['a',   '>> CPTS path: in progress'],
+  ['o',   '>> Next: CWES → bug bounty → red team'],
+  ['gap', ''],
+  ['cmd', 'ls writeups/'],
+  ['o',   'Mr.Robot  Cap  Facts  LazyAdmin  Ignite  Startup  ChillHack'],
+];
+const body = document.getElementById('termBody');
+const reduced = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+function sleep(ms){ return new Promise(r => setTimeout(r, ms)); }
+async function typeScript(){
+  let html = '';
+  const put = h => { body.innerHTML = h + '<span class="caret"></span>'; };
+  for (const [k, t] of SCRIPT){
+    if (k === 'gap'){ html += '\n'; put(html); continue; }
+    if (k === 'cmd'){
+      html += '<span class="tp">ishan@kali:~$</span> ';
+      put(html);
+      await sleep(300);
+      let typed = '';
+      for (const ch of t){ typed += ch; put(html + `<span class="tc">${typed}</span>`); await sleep(30); }
+      html += `<span class="tc">${t}</span>\n`; put(html); await sleep(220);
+    } else {
+      const cls = k==='g'?'tg':k==='r'?'tr':k==='a'?'tp':'to';
+      html += `<span class="${cls}">${t}</span>\n`; put(html);
+      await sleep(k==='o'?100:180);
+    }
+  }
+  html += '\n<span class="tp">ishan@kali:~$</span> '; put(html);
+}
+function renderAll(){
+  body.innerHTML = SCRIPT.map(([k,t]) => {
+    if(k==='gap') return '';
+    if(k==='cmd') return `<span class="tp">ishan@kali:~$</span> <span class="tc">${t}</span>`;
+    const cls = k==='g'?'tg':k==='r'?'tr':k==='a'?'tp':'to';
+    return `<span class="${cls}">${t}</span>`;
+  }).join('\n') + '\n<span class="tp">ishan@kali:~$</span> <span class="caret"></span>';
+}
+if(reduced) renderAll(); else typeScript();
+
+// ------ Matrix rain ------
+(function(){
+  const canvas = document.getElementById('matrixCanvas');
+  const ctx = canvas.getContext('2d');
+  const CHARS = '01アイウエオカキクケコ0123456789ABCDEF</>{}[]#$%@!;:';
+  let cols, drops;
+  function init(){
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    cols = Math.floor(canvas.width / 18);
+    drops = Array.from({length: cols}, () => Math.random() * -canvas.height / 16);
+  }
+  function draw(){
+    ctx.fillStyle = 'rgba(10,13,18,.04)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#FFB454';
+    ctx.font = '14px JetBrains Mono, monospace';
+    for (let i = 0; i < drops.length; i++){
+      const ch = CHARS[Math.floor(Math.random() * CHARS.length)];
+      ctx.globalAlpha = Math.random() * .6 + .2;
+      ctx.fillText(ch, i * 18, drops[i] * 16);
+      if (drops[i] * 16 > canvas.height && Math.random() > .975) drops[i] = 0;
+      drops[i] += .5;
+    }
+    ctx.globalAlpha = 1;
+  }
+  init();
+  if(!reduced) setInterval(draw, 50);
+  window.addEventListener('resize', init);
+})();
+</script>
+</body>
+</html>
